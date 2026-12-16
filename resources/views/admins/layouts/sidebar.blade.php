@@ -59,7 +59,7 @@
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="{{ route('admin.testimonis.index') }}">
         <div class="parent-icon"><i class="bi bi-chat-quote"></i></div>
         <div class="menu-title">Testimoni</div>
       </a>

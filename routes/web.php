@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\BlogCategoryController as AdminBlogCategoryContro
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\BlogTagController as AdminBlogTagController;
 use App\Http\Controllers\Admin\QnaController as AdminQnaController;
+use App\Http\Controllers\Admin\TestimoniController as AdminTestimoniController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -28,4 +29,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('blog-categories', AdminBlogCategoryController::class)->except('show');
     Route::resource('blog-tags', AdminBlogTagController::class)->except('show');
     Route::resource('qnas', AdminQnaController::class);
+    Route::resource('testimonis', AdminTestimoniController::class);
 });
