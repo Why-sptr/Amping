@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\ActivityController as AdminActivityController;
 
 Route::get('/', function () {
     return view('landing.index');
@@ -16,3 +17,7 @@ Route::view('/gallery', 'landing.gallery')->name('landing.gallery');
 Route::view('/team', 'landing.team')->name('landing.team');
 
 Route::view('/admin', 'admins.index')->name('admins.index');
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::resource('activities', AdminActivityController::class);
+});

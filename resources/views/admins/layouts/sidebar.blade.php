@@ -17,7 +17,7 @@
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="{{ route('admin.activities.index') }}">
         <div class="parent-icon"><i class="bi bi-bicycle"></i></div>
         <div class="menu-title">Activity</div>
       </a>
