@@ -2,7 +2,7 @@
 
 @section('content')
 <section class="page-title centred">
-            <div class="bg-layer" style="background-image: url({{ asset('assets/images/background/page-title.jpg') }});"></div>
+            <div class="bg-layer" style="background-image: url({{ asset('assets/images/sport.jpg') }});"></div>
             <div class="pattern-layer" style="background-image: url({{ asset('assets/images/shape/shape-12.png') }});"></div>
             <div class="auto-container">
                 <div class="content-box">

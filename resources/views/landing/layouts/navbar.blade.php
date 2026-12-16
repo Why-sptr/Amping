@@ -23,24 +23,28 @@
                 <nav class="main-menu navbar-expand-md navbar-light">
                     <div class="collapse navbar-collapse show clearfix" id="navbarSupportedContent">
                         <ul class="navigation clearfix">
-                            <li class="current dropdown"><a href="{{ route('landing.home') }}">Home</a>
+                            <li class="{{ request()->routeIs('landing.home') ? 'current dropdown' : 'dropdown' }}"><a href="{{ route('landing.home') }}">Home</a>
                             </li>
-                            <li class="dropdown"><a href="{{ route('landing.activities') }}">Activities</a>
+                            <li class="{{ request()->routeIs('landing.activities', 'landing.activities.show') ? 'current dropdown' : 'dropdown' }}"><a href="{{ route('landing.activities') }}">Activities</a>
                                 <ul>
-                                    <li><a href="{{ route('landing.activities') }}">Activities</a></li>
-                                    <li><a href="{{ route('landing.climbing') }}">Climbing</a></li>
+                                    <li class="{{ request()->routeIs('landing.activities') ? 'current' : '' }}"><a href="{{ route('landing.activities') }}">Activities</a></li>
+                                    @foreach ($navActivities as $activity)
+                                        <li class="{{ request()->routeIs('landing.activities.show') && request()->route('activity')?->is($activity) ? 'current' : '' }}">
+                                            <a href="{{ route('landing.activities.show', $activity) }}">{{ $activity->title }}</a>
+                                        </li>
+                                    @endforeach
                                 </ul>
                             </li>
-                            <li class="dropdown"><a href="{{ route('landing.about') }}">Pages</a>
+                            <li class="{{ request()->routeIs('landing.about', 'landing.team', 'landing.gallery') ? 'current dropdown' : 'dropdown' }}"><a href="{{ route('landing.about') }}">Pages</a>
                                 <ul>
-                                    <li><a href="{{ route('landing.about') }}">About Us</a></li>
-                                    <li><a href="{{ route('landing.team') }}">Our Team</a></li>
-                                    <li><a href="{{ route('landing.gallery') }}">Our Gallery</a></li>
+                                    <li class="{{ request()->routeIs('landing.about') ? 'current' : '' }}"><a href="{{ route('landing.about') }}">About Us</a></li>
+                                    <li class="{{ request()->routeIs('landing.team') ? 'current' : '' }}"><a href="{{ route('landing.team') }}">Our Team</a></li>
+                                    <li class="{{ request()->routeIs('landing.gallery') ? 'current' : '' }}"><a href="{{ route('landing.gallery') }}">Our Gallery</a></li>
                                 </ul>
                             </li>
-                            <li class="dropdown"><a href="{{ route('landing.blog') }}">Blog</a>
+                            <li class="{{ request()->routeIs('landing.blog', 'landing.blog-details') ? 'current dropdown' : 'dropdown' }}"><a href="{{ route('landing.blog') }}">Blog</a>
                             </li>
-                            <li><a href="{{ route('landing.contact') }}">Contact</a></li>
+                            <li class="{{ request()->routeIs('landing.contact') ? 'current' : '' }}"><a href="{{ route('landing.contact') }}">Contact</a></li>
                         </ul>
                     </div>
                 </nav>

@@ -2,7 +2,7 @@
 
 @section('content')
 <section class="page-title centred">
-            <div class="bg-layer" style="background-image: url({{ asset('assets/images/background/page-title.jpg') }});"></div>
+            <div class="bg-layer" style="background-image: url({{ asset('assets/images/gallerysport.jpg') }});"></div>
             <div class="pattern-layer" style="background-image: url({{ asset('assets/images/shape/shape-12.png') }});"></div>
             <div class="auto-container">
                 <div class="content-box">
@@ -32,55 +32,28 @@
         <section class="gallery-page-section">
             <div class="auto-container">
                 <div class="row clearfix">
-                    <div class="col-lg-4 col-md-6 col-sm-12 gallery-block">
-                        <div class="gallery-block-two">
-                            <div class="inner-box">
-                                <figure class="image"><img src="{{ asset('assets/images/gallery/gallery-10.jpg') }}" alt=""></figure>
-                                <div class="view-btn"><a href="{{ asset('assets/images/gallery/gallery-10.jpg') }}" class="lightbox-image" data-fancybox="gallery"><i class="flaticon-plus"></i></a></div>
+                    @forelse ($galleries as $gallery)
+                        <div class="col-lg-4 col-md-6 col-sm-12 gallery-block">
+                            <div class="gallery-block-two">
+                                <div class="inner-box">
+                                    <figure class="image">
+                                        <img src="{{ asset('storage/' . $gallery->image) }}" alt="Camp gallery photo">
+                                    </figure>
+                                    <div class="view-btn">
+                                        <a href="{{ asset('storage/' . $gallery->image) }}" class="lightbox-image" data-fancybox="gallery">
+                                            <i class="flaticon-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 gallery-block">
-                        <div class="gallery-block-two">
-                            <div class="inner-box">
-                                <figure class="image"><img src="{{ asset('assets/images/gallery/gallery-11.jpg') }}" alt=""></figure>
-                                <div class="view-btn"><a href="{{ asset('assets/images/gallery/gallery-11.jpg') }}" class="lightbox-image" data-fancybox="gallery"><i class="flaticon-plus"></i></a></div>
-                            </div>
+                    @empty
+                        <div class="col-12">
+                            <p class="text-secondary">No gallery images are available.</p>
                         </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 gallery-block">
-                        <div class="gallery-block-two">
-                            <div class="inner-box">
-                                <figure class="image"><img src="{{ asset('assets/images/gallery/gallery-12.jpg') }}" alt=""></figure>
-                                <div class="view-btn"><a href="{{ asset('assets/images/gallery/gallery-12.jpg') }}" class="lightbox-image" data-fancybox="gallery"><i class="flaticon-plus"></i></a></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 gallery-block">
-                        <div class="gallery-block-two">
-                            <div class="inner-box">
-                                <figure class="image"><img src="{{ asset('assets/images/gallery/gallery-13.jpg') }}" alt=""></figure>
-                                <div class="view-btn"><a href="{{ asset('assets/images/gallery/gallery-13.jpg') }}" class="lightbox-image" data-fancybox="gallery"><i class="flaticon-plus"></i></a></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 gallery-block">
-                        <div class="gallery-block-two">
-                            <div class="inner-box">
-                                <figure class="image"><img src="{{ asset('assets/images/gallery/gallery-14.jpg') }}" alt=""></figure>
-                                <div class="view-btn"><a href="{{ asset('assets/images/gallery/gallery-14.jpg') }}" class="lightbox-image" data-fancybox="gallery"><i class="flaticon-plus"></i></a></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-md-6 col-sm-12 gallery-block">
-                        <div class="gallery-block-two">
-                            <div class="inner-box">
-                                <figure class="image"><img src="{{ asset('assets/images/gallery/gallery-15.jpg') }}" alt=""></figure>
-                                <div class="view-btn"><a href="{{ asset('assets/images/gallery/gallery-15.jpg') }}" class="lightbox-image" data-fancybox="gallery"><i class="flaticon-plus"></i></a></div>
-                            </div>
-                        </div>
-                    </div>
+                    @endforelse
                 </div>
+                {{ $galleries->links('pagination::bootstrap-5') }}
             </div>
         </section>
         <!-- gallery-page-section end -->

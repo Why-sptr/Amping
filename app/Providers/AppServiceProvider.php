@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Activity;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer('landing.layouts.navbar', function ($view): void {
+            $view->with('navActivities', Activity::query()
+                ->select(['id', 'title'])
+                ->orderBy('title')
+                ->get());
+        });
     }
 }

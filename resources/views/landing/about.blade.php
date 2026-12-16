@@ -2,7 +2,7 @@
 
 @section('content')
 <section class="page-title centred">
-            <div class="bg-layer" style="background-image: url({{ asset('assets/images/background/page-title.jpg') }});"></div>
+            <div class="bg-layer" style="background-image: url({{ asset('assets/images/war.jpg') }});"></div>
             <div class="pattern-layer" style="background-image: url({{ asset('assets/images/shape/shape-12.png') }});"></div>
             <div class="auto-container">
                 <div class="content-box">
@@ -32,21 +32,24 @@
         <section class="about-style-three">
             <div class="auto-container">
                 <div class="row clearfix">
-                    <div class="col-lg-6 col-md-12 col-sm-12 image-column">
-                        <div class="image_block_three">
-                            <div class="image-box">
-                                <div class="row clearfix">
-                                    <div class="col-lg-6 col-md-6 col-sm-12 single-image">
-                                        <figure class="image"><img src="{{ asset('assets/images/resource/about-3.jpg') }}" alt=""></figure>
-                                    </div>
-                                    <div class="col-lg-6 col-md-6 col-sm-12 single-image">
-                                        <figure class="image"><img src="{{ asset('assets/images/resource/about-4.jpg') }}" alt=""></figure>
+                    @if ($aboutGalleries->isNotEmpty())
+                        <div class="col-lg-6 col-md-12 col-sm-12 image-column">
+                            <div class="image_block_three">
+                                <div class="image-box">
+                                    <div class="row clearfix">
+                                        @foreach ($aboutGalleries as $gallery)
+                                            <div class="col-lg-6 col-md-6 col-sm-12 single-image">
+                                                <figure class="image">
+                                                    <img src="{{ asset('storage/' . $gallery->image) }}" alt="Camp gallery photo">
+                                                </figure>
+                                            </div>
+                                        @endforeach
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-lg-6 col-md-12 col-sm-12 content-column">
+                    @endif
+                    <div class="{{ $aboutGalleries->isNotEmpty() ? 'col-lg-6' : 'col-lg-12' }} col-md-12 col-sm-12 content-column">
                         <div class="content_block_five">
                             <div class="content-box">
                                 <div class="sec-title">
@@ -68,7 +71,7 @@
 
         <!-- video-section -->
         <section class="video-section">
-            <div class="bg-layer parallax-bg" data-parallax='{"y": 100}' style="background-image: url({{ asset('assets/images/background/video-bg.jpg') }});"></div>
+            <div class="bg-layer parallax-bg" data-parallax='{"y": 100}' style="background-image: url({{ asset('assets/images/sport.jpg') }});"></div>
             <div class="auto-container">
                 <div class="inner-box">
                     <div class="sec-title light">
@@ -85,8 +88,9 @@
 
 
         <!-- testimonial-style-two -->
+        @if ($testimonis->isNotEmpty())
         <section class="testimonial-style-two about-page">
-            <div class="bg-layer" style="background-image: url({{ asset('assets/images/background/testimonial-bg.jpg') }});"></div>
+            <div class="bg-layer" style="background-image: url({{ asset('assets/images/war.jpg') }});"></div>
             <div class="auto-container">
                 <div class="row clearfix">
                     <div class="col-lg-4 col-md-12 col-sm-12 title-column">
@@ -98,72 +102,27 @@
                     <div class="col-lg-8 col-md-12 col-sm-12 inner-column">
                         <div class="inner-content">
                             <div class="two-item-carousel owl-carousel owl-theme owl-nav-none">
-                                <div class="testimonial-content">
-                                    <div class="text">
-                                        <p>Lorem ipsum is simply free text dolor sit amet, nott adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                                @foreach ($testimonis as $testimoni)
+                                    <div class="testimonial-content">
+                                        <div class="text">
+                                            <p>{{ $testimoni->message }}</p>
+                                        </div>
+                                        <div class="author-box">
+                                            <figure class="author-thumb">
+                                                <img src="{{ asset('storage/' . $testimoni->avatar) }}" alt="{{ $testimoni->name }}">
+                                            </figure>
+                                            <span class="name">{{ $testimoni->name }}</span>
+                                            <span class="designation">{{ $testimoni->position }}</span>
+                                        </div>
                                     </div>
-                                    <div class="author-box">
-                                        <figure class="author-thumb"><img src="{{ asset('assets/images/resource/testimonial-2.jpg') }}" alt=""></figure>
-                                        <span class="name">Kevin Martin</span>
-                                        <span class="designation">Kevin Martin</span>
-                                    </div>
-                                </div>
-                                <div class="testimonial-content">
-                                    <div class="text">
-                                        <p>Lorem ipsum is simply free text dolor sit amet, nott adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                                    </div>
-                                    <div class="author-box">
-                                        <figure class="author-thumb"><img src="{{ asset('assets/images/resource/testimonial-3.jpg') }}" alt=""></figure>
-                                        <span class="name">Jessica Brown</span>
-                                        <span class="designation">Kevin Martin</span>
-                                    </div>
-                                </div>
-                                <div class="testimonial-content">
-                                    <div class="text">
-                                        <p>Lorem ipsum is simply free text dolor sit amet, nott adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                                    </div>
-                                    <div class="author-box">
-                                        <figure class="author-thumb"><img src="{{ asset('assets/images/resource/testimonial-2.jpg') }}" alt=""></figure>
-                                        <span class="name">Kevin Martin</span>
-                                        <span class="designation">Kevin Martin</span>
-                                    </div>
-                                </div>
-                                <div class="testimonial-content">
-                                    <div class="text">
-                                        <p>Lorem ipsum is simply free text dolor sit amet, nott adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                                    </div>
-                                    <div class="author-box">
-                                        <figure class="author-thumb"><img src="{{ asset('assets/images/resource/testimonial-3.jpg') }}" alt=""></figure>
-                                        <span class="name">Jessica Brown</span>
-                                        <span class="designation">Kevin Martin</span>
-                                    </div>
-                                </div>
-                                <div class="testimonial-content">
-                                    <div class="text">
-                                        <p>Lorem ipsum is simply free text dolor sit amet, nott adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                                    </div>
-                                    <div class="author-box">
-                                        <figure class="author-thumb"><img src="{{ asset('assets/images/resource/testimonial-2.jpg') }}" alt=""></figure>
-                                        <span class="name">Kevin Martin</span>
-                                        <span class="designation">Kevin Martin</span>
-                                    </div>
-                                </div>
-                                <div class="testimonial-content">
-                                    <div class="text">
-                                        <p>Lorem ipsum is simply free text dolor sit amet, nott adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                                    </div>
-                                    <div class="author-box">
-                                        <figure class="author-thumb"><img src="{{ asset('assets/images/resource/testimonial-3.jpg') }}" alt=""></figure>
-                                        <span class="name">Jessica Brown</span>
-                                        <span class="designation">Kevin Martin</span>
-                                    </div>
-                                </div>
+                                @endforeach
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+        @endif
         <!-- testimonial-style-two end -->
 
 

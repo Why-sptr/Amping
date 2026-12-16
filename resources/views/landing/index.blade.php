@@ -5,32 +5,46 @@
     <section class="banner-section style-two">
         <div class="pattern-layer-2" style="background-image: url({{ asset('assets/images/shape/shape-10.png') }});"></div>
         <div class="banner-carousel owl-theme owl-carousel owl-dots-none">
-            <div class="slide-item">
-                <div class="image-layer" style="background-image:url({{ asset('assets/images/banner/banner-1.jpg') }})">
-                </div>
-                <div class="auto-container">
-                    <div class="content-box">
-                        <span>Join the Summer Adventure</span>
-                        <h2>Ready For a <br />Summer Camp</h2>
-                        <div class="btn-box">
-                            <a href="index.html" class="theme-btn btn-one">Discover More</a>
+            @forelse ($activities as $activity)
+                <div class="slide-item {{ $loop->first ? '' : 'style-two' }}">
+                    <div class="image-layer" style="background-image:url({{ asset('storage/' . $activity->banner_image) }})"></div>
+                    <div class="auto-container">
+                        <div class="content-box">
+                            <span>Explore our activities</span>
+                            <h2>{{ $activity->title }}</h2>
+                            <p class="text-white">{{ \Illuminate\Support\Str::limit($activity->description, 140) }}</p>
+                            <div class="btn-box">
+                                <a href="{{ route('landing.activities') }}" class="theme-btn btn-one">Discover More</a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="slide-item style-two">
-                <div class="image-layer" style="background-image:url({{ asset('assets/images/banner/banner-2.jpg') }})">
-                </div>
-                <div class="auto-container">
-                    <div class="content-box">
-                        <span>Join the Summer Adventure</span>
-                        <h2>Ready For a <br />Summer Camp</h2>
-                        <div class="btn-box">
-                            <a href="index.html" class="theme-btn btn-one">Discover More</a>
+            @empty
+                <div class="slide-item">
+                    <div class="image-layer" style="background-image:url({{ asset('assets/images/banner/banner-1.jpg') }})"></div>
+                    <div class="auto-container">
+                        <div class="content-box">
+                            <span>Join the Summer Adventure</span>
+                            <h2>Ready For a <br />Summer Camp</h2>
+                            <div class="btn-box">
+                                <a href="{{ route('landing.activities') }}" class="theme-btn btn-one">Discover More</a>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+                <div class="slide-item style-two">
+                    <div class="image-layer" style="background-image:url({{ asset('assets/images/banner/banner-2.jpg') }})"></div>
+                    <div class="auto-container">
+                        <div class="content-box">
+                            <span>Join the Summer Adventure</span>
+                            <h2>Ready For a <br />Summer Camp</h2>
+                            <div class="btn-box">
+                                <a href="{{ route('landing.activities') }}" class="theme-btn btn-one">Discover More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endforelse
         </div>
     </section>
     <!-- banner-section end -->
@@ -59,7 +73,7 @@
     <!-- feature-section -->
     <section class="feature-section">
         <div class="bg-layer parallax-bg" data-parallax='{"y": 100}'
-            style="background-image: url({{ asset('assets/images/background/feature-bg.jpg') }});"></div>
+            style="background-image: url({{ asset('assets/images/nature.jpg') }});"></div>
         <div class="auto-container">
             <div class="inner-content wow fadeInUp animated" data-wow-delay="00ms" data-wow-duration="1500ms">
                 <div class="row clearfix">
@@ -121,7 +135,7 @@
                                 <div class="shape-1"></div>
                                 <div class="shape-2"></div>
                             </div>
-                            <figure class="image"><img src="{{ asset('assets/images/resource/about-2.jpg') }}" alt="">
+                            <figure class="image"><img src="{{ asset('assets/images/nature2.jpg') }}" alt="">
                             </figure>
                         </div>
                     </div>
@@ -149,7 +163,7 @@
                                 </ul>
                                 <div class="author-box clearfix">
                                     <figure class="author-thumb"><img
-                                            src="{{ asset('assets/images/resource/author-1.jpg') }}" alt=""></figure>
+                                            src="{{ asset('assets/images/people.jpg') }}" alt=""></figure>
                                     <figure class="signature"><img src="{{ asset('assets/images/icons/signature-1.png') }}"
                                             alt=""></figure>
                                 </div>
@@ -166,7 +180,7 @@
     <!-- video-section -->
     <section class="video-section">
         <div class="bg-layer parallax-bg" data-parallax='{"y": 100}'
-            style="background-image: url({{ asset('assets/images/background/video-bg.jpg') }});"></div>
+            style="background-image: url({{ asset('assets/images/sport.jpg') }});"></div>
         <div class="auto-container">
             <div class="inner-box">
                 <div class="sec-title light">
@@ -184,97 +198,63 @@
     <!-- video-section end -->
 
 
+    @if ($activities->isNotEmpty())
     <!-- feature-style-two -->
     <section class="feature-style-two centred">
         <div class="auto-container">
             <div class="row clearfix">
-                <div class="col-lg-4 col-md-6 col-sm-12 feature-block">
-                    <div class="feature-block-two wow fadeInUp animated" data-wow-delay="00ms" data-wow-duration="1500ms">
-                        <div class="inner-box">
-                            <figure class="image-box"><img src="{{ asset('assets/images/resource/feature-1.jpg') }}" alt="">
-                            </figure>
-                            <div class="lower-content">
-                                <h3><a href="index-2.html">Tent Camp</a></h3>
+                @foreach ($activities as $activity)
+                    <div class="col-lg-4 col-md-6 col-sm-12 feature-block">
+                        <div class="feature-block-two wow fadeInUp animated" data-wow-delay="{{ $loop->index * 200 }}ms" data-wow-duration="1500ms">
+                            <div class="inner-box">
+                                <figure class="image-box">
+                                    <img src="{{ asset('storage/' . $activity->image) }}" alt="{{ $activity->title }}">
+                                </figure>
+                                <div class="lower-content">
+                                    <h3><a href="{{ route('landing.activities') }}">{{ $activity->title }}</a></h3>
+                                    <p class="text-white">{{ \Illuminate\Support\Str::limit($activity->description, 100) }}</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-12 feature-block">
-                    <div class="feature-block-two wow fadeInUp animated" data-wow-delay="00ms" data-wow-duration="1500ms">
-                        <div class="inner-box">
-                            <figure class="image-box"><img src="{{ asset('assets/images/resource/feature-2.jpg') }}" alt="">
-                            </figure>
-                            <div class="lower-content">
-                                <h3><a href="index-2.html">Wild Camp</a></h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-12 feature-block">
-                    <div class="feature-block-two wow fadeInUp animated" data-wow-delay="00ms" data-wow-duration="1500ms">
-                        <div class="inner-box">
-                            <figure class="image-box"><img src="{{ asset('assets/images/resource/feature-3.jpg') }}" alt="">
-                            </figure>
-                            <div class="lower-content">
-                                <h3><a href="index-2.html">Family Camp</a></h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
     <!-- feature-style-two end -->
+    @endif
 
 
     <!-- gallery-style-two -->
+    @if ($galleries->isNotEmpty())
     <section class="gallery-style-two">
         <div class="outer-container">
             <div class="gallery-carousel owl-carousel owl-theme owl-nav-none owl-dots-none">
-                <div class="gallery-block-two">
-                    <div class="inner-box">
-                        <figure class="image"><img src="{{ asset('assets/images/gallery/gallery-5.jpg') }}" alt=""></figure>
-                        <div class="view-btn"><a href="{{ asset('assets/images/gallery/gallery-5.jpg') }}"
-                                class="lightbox-image" data-fancybox="gallery"><i class="flaticon-plus"></i></a></div>
+                @foreach ($galleries as $gallery)
+                    <div class="gallery-block-two">
+                        <div class="inner-box">
+                            <figure class="image">
+                                <img src="{{ asset('storage/' . $gallery->image) }}" alt="Camp gallery photo">
+                            </figure>
+                            <div class="view-btn">
+                                <a href="{{ asset('storage/' . $gallery->image) }}" class="lightbox-image" data-fancybox="home-gallery">
+                                    <i class="flaticon-plus"></i>
+                                </a>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="gallery-block-two">
-                    <div class="inner-box">
-                        <figure class="image"><img src="{{ asset('assets/images/gallery/gallery-6.jpg') }}" alt=""></figure>
-                        <div class="view-btn"><a href="{{ asset('assets/images/gallery/gallery-6.jpg') }}"
-                                class="lightbox-image" data-fancybox="gallery"><i class="flaticon-plus"></i></a></div>
-                    </div>
-                </div>
-                <div class="gallery-block-two">
-                    <div class="inner-box">
-                        <figure class="image"><img src="{{ asset('assets/images/gallery/gallery-7.jpg') }}" alt=""></figure>
-                        <div class="view-btn"><a href="{{ asset('assets/images/gallery/gallery-7.jpg') }}"
-                                class="lightbox-image" data-fancybox="gallery"><i class="flaticon-plus"></i></a></div>
-                    </div>
-                </div>
-                <div class="gallery-block-two">
-                    <div class="inner-box">
-                        <figure class="image"><img src="{{ asset('assets/images/gallery/gallery-8.jpg') }}" alt=""></figure>
-                        <div class="view-btn"><a href="{{ asset('assets/images/gallery/gallery-8.jpg') }}"
-                                class="lightbox-image" data-fancybox="gallery"><i class="flaticon-plus"></i></a></div>
-                    </div>
-                </div>
-                <div class="gallery-block-two">
-                    <div class="inner-box">
-                        <figure class="image"><img src="{{ asset('assets/images/gallery/gallery-9.jpg') }}" alt=""></figure>
-                        <div class="view-btn"><a href="{{ asset('assets/images/gallery/gallery-9.jpg') }}"
-                                class="lightbox-image" data-fancybox="gallery"><i class="flaticon-plus"></i></a></div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
+    @endif
     <!-- gallery-style-two end -->
 
 
+    @if ($testimonis->isNotEmpty())
     <!-- testimonial-style-two -->
     <section class="testimonial-style-two">
-        <div class="bg-layer" style="background-image: url({{ asset('assets/images/background/testimonial-bg.jpg') }});">
+        <div class="bg-layer" style="background-image: url({{ asset('assets/images/war.jpg') }});">
         </div>
         <div class="auto-container">
             <div class="row clearfix">
@@ -287,78 +267,20 @@
                 <div class="col-lg-8 col-md-12 col-sm-12 inner-column">
                     <div class="inner-content">
                         <div class="two-item-carousel owl-carousel owl-theme owl-nav-none">
-                            <div class="testimonial-content">
-                                <div class="text">
-                                    <p>Lorem ipsum is simply free text dolor sit amet, nott adipisicing elit sed do eiusmod
-                                        tempor incididunt ut labore et dolore magna aliqua.</p>
+                            @foreach ($testimonis as $testimoni)
+                                <div class="testimonial-content">
+                                    <div class="text">
+                                        <p>{{ $testimoni->message }}</p>
+                                    </div>
+                                    <div class="author-box">
+                                        <figure class="author-thumb">
+                                            <img src="{{ asset('storage/' . $testimoni->avatar) }}" alt="{{ $testimoni->name }}">
+                                        </figure>
+                                        <span class="name">{{ $testimoni->name }}</span>
+                                        <span class="designation">{{ $testimoni->position }}</span>
+                                    </div>
                                 </div>
-                                <div class="author-box">
-                                    <figure class="author-thumb"><img
-                                            src="{{ asset('assets/images/resource/testimonial-2.jpg') }}" alt=""></figure>
-                                    <span class="name">Kevin Martin</span>
-                                    <span class="designation">Kevin Martin</span>
-                                </div>
-                            </div>
-                            <div class="testimonial-content">
-                                <div class="text">
-                                    <p>Lorem ipsum is simply free text dolor sit amet, nott adipisicing elit sed do eiusmod
-                                        tempor incididunt ut labore et dolore magna aliqua.</p>
-                                </div>
-                                <div class="author-box">
-                                    <figure class="author-thumb"><img
-                                            src="{{ asset('assets/images/resource/testimonial-3.jpg') }}" alt=""></figure>
-                                    <span class="name">Jessica Brown</span>
-                                    <span class="designation">Kevin Martin</span>
-                                </div>
-                            </div>
-                            <div class="testimonial-content">
-                                <div class="text">
-                                    <p>Lorem ipsum is simply free text dolor sit amet, nott adipisicing elit sed do eiusmod
-                                        tempor incididunt ut labore et dolore magna aliqua.</p>
-                                </div>
-                                <div class="author-box">
-                                    <figure class="author-thumb"><img
-                                            src="{{ asset('assets/images/resource/testimonial-2.jpg') }}" alt=""></figure>
-                                    <span class="name">Kevin Martin</span>
-                                    <span class="designation">Kevin Martin</span>
-                                </div>
-                            </div>
-                            <div class="testimonial-content">
-                                <div class="text">
-                                    <p>Lorem ipsum is simply free text dolor sit amet, nott adipisicing elit sed do eiusmod
-                                        tempor incididunt ut labore et dolore magna aliqua.</p>
-                                </div>
-                                <div class="author-box">
-                                    <figure class="author-thumb"><img
-                                            src="{{ asset('assets/images/resource/testimonial-3.jpg') }}" alt=""></figure>
-                                    <span class="name">Jessica Brown</span>
-                                    <span class="designation">Kevin Martin</span>
-                                </div>
-                            </div>
-                            <div class="testimonial-content">
-                                <div class="text">
-                                    <p>Lorem ipsum is simply free text dolor sit amet, nott adipisicing elit sed do eiusmod
-                                        tempor incididunt ut labore et dolore magna aliqua.</p>
-                                </div>
-                                <div class="author-box">
-                                    <figure class="author-thumb"><img
-                                            src="{{ asset('assets/images/resource/testimonial-2.jpg') }}" alt=""></figure>
-                                    <span class="name">Kevin Martin</span>
-                                    <span class="designation">Kevin Martin</span>
-                                </div>
-                            </div>
-                            <div class="testimonial-content">
-                                <div class="text">
-                                    <p>Lorem ipsum is simply free text dolor sit amet, nott adipisicing elit sed do eiusmod
-                                        tempor incididunt ut labore et dolore magna aliqua.</p>
-                                </div>
-                                <div class="author-box">
-                                    <figure class="author-thumb"><img
-                                            src="{{ asset('assets/images/resource/testimonial-3.jpg') }}" alt=""></figure>
-                                    <span class="name">Jessica Brown</span>
-                                    <span class="designation">Kevin Martin</span>
-                                </div>
-                            </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>
@@ -366,6 +288,7 @@
         </div>
     </section>
     <!-- testimonial-style-two end -->
+    @endif
 
 
     <!-- weare-section -->
@@ -384,7 +307,7 @@
                 <div class="col-lg-6 col-md-12 col-sm-12 content-column">
                     <div class="content_block_four">
                         <div class="content-box">
-                            <figure class="image"><img src="{{ asset('assets/images/resource/weare-1.jpg') }}" alt="">
+                            <figure class="image"><img src="{{ asset('assets/images/nature.jpg') }}" alt="">
                             </figure>
                             <div class="row clearfix">
                                 <div class="col-lg-6 col-md-6 col-sm-12 progress-column">
@@ -419,6 +342,7 @@
     <!-- weare-section end -->
 
 
+    @if ($blogs->isNotEmpty())
     <!-- news-section -->
     <section class="news-section sec-pad">
         <div class="auto-container">
@@ -427,58 +351,35 @@
                 <h2>News & Articles</h2>
             </div>
             <div class="row clearfix">
-                <div class="col-lg-4 col-md-6 col-sm-12 news-block">
-                    <div class="news-block-one wow fadeInUp animated" data-wow-delay="00ms" data-wow-duration="1500ms">
-                        <div class="inner-box">
-                            <figure class="image-box"><a href="blog-details.html"><img
-                                        src="{{ asset('assets/images/news/news-1.jpg') }}" alt=""></a></figure>
-                            <div class="lower-content">
-                                <span class="post-date">20 oct, 2021</span>
-                                <ul class="post-info clearfix">
-                                    <li><i class="far fa-user"></i><a href="blog-details.html">by Admin</a></li>
-                                    <li><i class="far fa-comments"></i><a href="blog-details.html">2 Comments</a></li>
-                                </ul>
-                                <h3><a href="blog-details.html">Get Ready for the Summer Camp</a></h3>
+                @foreach ($blogs as $blog)
+                    <div class="col-lg-4 col-md-6 col-sm-12 news-block">
+                        <div class="news-block-one wow fadeInUp animated" data-wow-delay="{{ $loop->index * 300 }}ms" data-wow-duration="1500ms">
+                            <div class="inner-box">
+                                <figure class="image-box">
+                                    <a href="{{ route('landing.blog-details', $blog->slug) }}">
+                                        <img
+                                            src="{{ $blog->thumbnail ? asset('storage/' . $blog->thumbnail) : asset('assets/images/news/news-' . ($loop->index + 1) . '.jpg') }}"
+                                            alt="{{ $blog->title }}"
+                                        >
+                                    </a>
+                                </figure>
+                                <div class="lower-content">
+                                    <span class="post-date">{{ $blog->created_at->format('d M, Y') }}</span>
+                                    <ul class="post-info clearfix">
+                                        <li><i class="far fa-folder"></i> {{ $blog->category->name }}</li>
+                                    </ul>
+                                    <h3><a href="{{ route('landing.blog-details', $blog->slug) }}">{{ $blog->title }}</a></h3>
+                                    <p>{{ $blog->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($blog->content), 110) }}</p>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-12 news-block">
-                    <div class="news-block-one wow fadeInUp animated" data-wow-delay="300ms" data-wow-duration="1500ms">
-                        <div class="inner-box">
-                            <figure class="image-box"><a href="blog-details.html"><img
-                                        src="{{ asset('assets/images/news/news-2.jpg') }}" alt=""></a></figure>
-                            <div class="lower-content">
-                                <span class="post-date">19 oct, 2021</span>
-                                <ul class="post-info clearfix">
-                                    <li><i class="far fa-user"></i><a href="blog-details.html">by Admin</a></li>
-                                    <li><i class="far fa-comments"></i><a href="blog-details.html">5 Comments</a></li>
-                                </ul>
-                                <h3><a href="blog-details.html">Duis Laoreet Cursus Justo, sed</a></h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 col-sm-12 news-block">
-                    <div class="news-block-one wow fadeInUp animated" data-wow-delay="600ms" data-wow-duration="1500ms">
-                        <div class="inner-box">
-                            <figure class="image-box"><a href="blog-details.html"><img
-                                        src="{{ asset('assets/images/news/news-3.jpg') }}" alt=""></a></figure>
-                            <div class="lower-content">
-                                <span class="post-date">18 oct, 2021</span>
-                                <ul class="post-info clearfix">
-                                    <li><i class="far fa-user"></i><a href="blog-details.html">by Admin</a></li>
-                                    <li><i class="far fa-comments"></i><a href="blog-details.html">4 Comments</a></li>
-                                </ul>
-                                <h3><a href="blog-details.html">Morbi nec Finibus mi Cras Risus</a></h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
     <!-- news-section end -->
+    @endif
 
 
     <!-- cta-section -->
