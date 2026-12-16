@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\ActivityController as AdminActivityController;
 use App\Http\Controllers\Admin\BlogCategoryController as AdminBlogCategoryController;
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
 use App\Http\Controllers\Admin\BlogTagController as AdminBlogTagController;
+use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\QnaController as AdminQnaController;
 use App\Http\Controllers\Admin\TestimoniController as AdminTestimoniController;
 use App\Http\Controllers\Landing\AboutController;
@@ -35,4 +36,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::resource('blog-tags', AdminBlogTagController::class)->except('show');
     Route::resource('qnas', AdminQnaController::class);
     Route::resource('testimonis', AdminTestimoniController::class);
+    Route::resource('media', AdminMediaController::class)->except('show');
 });

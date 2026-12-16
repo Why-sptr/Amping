@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Activity;
 use App\Models\Blog;
 use App\Models\Gallery;
+use App\Models\Media;
 use App\Models\Testimoni;
 use Illuminate\View\View;
 
@@ -22,6 +23,7 @@ class HomepageController extends Controller
         return view('landing.index', [
             'activities' => $activities,
             'galleries' => Gallery::latest()->limit(10)->get(),
+            'mediaItems' => Media::latest()->get(),
             'testimonis' => Testimoni::latest()->limit(6)->get(),
             'blogs' => Blog::with('category')->latest()->limit(3)->get(),
         ]);

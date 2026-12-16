@@ -51,22 +51,17 @@
 
 
     <!-- client-section -->
+    @if ($mediaItems->isNotEmpty())
     <section class="client-section alternat-2">
         <div class="auto-container">
             <div class="five-item-carousel owl-carousel owl-theme owl-nav-none owl-dots-none">
-                <figure class="clients-logo"><a href="index.html"><img
-                            src="{{ asset('assets/images/clients/clients-1.png') }}" alt=""></a></figure>
-                <figure class="clients-logo"><a href="index.html"><img
-                            src="{{ asset('assets/images/clients/clients-2.png') }}" alt=""></a></figure>
-                <figure class="clients-logo"><a href="index.html"><img
-                            src="{{ asset('assets/images/clients/clients-3.png') }}" alt=""></a></figure>
-                <figure class="clients-logo"><a href="index.html"><img
-                            src="{{ asset('assets/images/clients/clients-4.png') }}" alt=""></a></figure>
-                <figure class="clients-logo"><a href="index.html"><img
-                            src="{{ asset('assets/images/clients/clients-5.png') }}" alt=""></a></figure>
+                @foreach ($mediaItems as $mediaItem)
+                    <figure class="clients-logo"><img src="{{ asset('storage/' . $mediaItem->image) }}" alt="{{ $mediaItem->name }}"></figure>
+                @endforeach
             </div>
         </div>
     </section>
+    @endif
     <!-- client-section end -->
 
 

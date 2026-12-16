@@ -47,7 +47,7 @@
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="{{ route('admin.media.index') }}">
         <div class="parent-icon"><i class="bi bi-collection-play"></i></div>
         <div class="menu-title">Media</div>
       </a>
