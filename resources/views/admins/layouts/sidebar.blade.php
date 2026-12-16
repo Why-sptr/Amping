@@ -41,7 +41,7 @@
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="{{ route('admin.galleries.index') }}">
         <div class="parent-icon"><i class="bi bi-images"></i></div>
         <div class="menu-title">Gallery</div>
       </a>
