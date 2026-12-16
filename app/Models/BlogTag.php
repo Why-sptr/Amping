@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class BlogTag extends Model
 {
@@ -14,7 +15,7 @@ class BlogTag extends Model
         'slug',
     ];
 
-    public function blogs()
+    public function blogs(): BelongsToMany
     {
         return $this->belongsToMany(
             Blog::class,

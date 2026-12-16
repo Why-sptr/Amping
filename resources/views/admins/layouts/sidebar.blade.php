@@ -23,19 +23,19 @@
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="{{ route('admin.blogs.index') }}">
         <div class="parent-icon"><i class="bi bi-journal-text"></i></div>
         <div class="menu-title">Blog</div>
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="{{ route('admin.blog-categories.index') }}">
         <div class="parent-icon"><i class="bi bi-folder2-open"></i></div>
         <div class="menu-title">Blog Category</div>
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="{{ route('admin.blog-tags.index') }}">
         <div class="parent-icon"><i class="bi bi-tags"></i></div>
         <div class="menu-title">Blog Tag</div>
       </a>
