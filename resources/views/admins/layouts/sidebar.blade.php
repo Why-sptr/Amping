@@ -53,7 +53,7 @@
       </a>
     </li>
     <li>
-      <a href="#">
+      <a href="{{ route('admin.qnas.index') }}">
         <div class="parent-icon"><i class="bi bi-question-circle"></i></div>
         <div class="menu-title">Qna</div>
       </a>
